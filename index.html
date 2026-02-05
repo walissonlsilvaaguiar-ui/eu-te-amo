@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W & K | Nossa História</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --bg-dark: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.08);
+            --border: rgba(255, 255, 255, 0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .logo { font-family: 'Dancing Script', cursive; font-size: 1.8rem; letter-spacing: 2px; }
+
+        nav { 
+            display: flex; gap: 8px; background: rgba(255,255,255,0.03);
+            padding: 6px; border-radius: 50px; backdrop-filter: blur(15px);
+            border: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            background: transparent; color: rgba(255,255,255,0.5);
+            border: none; padding: 10px 18px; border-radius: 50px;
+            font-size: 0.7rem; text-transform: uppercase; font-weight: 600;
+            cursor: pointer; transition: 0.4s;
+        }
+
+        .tab-btn.active { background: #fff; color: #000; }
+
+        /* --- CONTEÚDO --- */
+        .content-wrapper { height: 100vh; width: 100%; position: relative; }
+
+        .page-tab {
+            position: absolute; inset: 0; display: none;
+            flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px; animation: slideUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .page-tab.active { display: flex; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #tab-home {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://i.postimg.cc/RF0HgBqx/4fd13949_dcef_4e56_9c3e_b29e9069f60b.jpg');
+            background-size: cover; background-position: center;
+        }
+
+        #tab-home h1 { font-family: 'Dancing Script', cursive; font-size: 4rem; text-shadow: 0 4px 15px rgba(0,0,0,0.5); text-align: center; }
+
+        /* --- CARROSSEL --- */
+        .story-scroller {
+            display: flex; gap: 20px; overflow-x: auto;
+            width: 100%; max-width: 400px; padding: 20px 0;
+            snap-type: x mandatory; scrollbar-width: none;
+        }
+        .story-scroller::-webkit-scrollbar { display: none; }
+
+        .story-card {
+            min-width: 85%; snap-align: center; background: var(--glass);
+            border-radius: 25px; border: 1px solid var(--border); overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .story-card img { width: 100%; height: 280px; object-fit: cover; }
+        .story-card .info { padding: 20px; text-align: center; }
+        .story-card h3 { font-family: 'Dancing Script'; font-size: 1.8rem; color: var(--primary); }
+
+        /* --- PLAYER VISÍVEL --- */
+        .player-container {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .play-btn {
+            background: var(--primary);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .play-btn:hover { transform: scale(1.1); }
+
+        .song-info {
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        /* Iframe invisível para processar o som */
+        #yt-api-player { display: none; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">W & K</div>
+        <nav>
+            <button class="tab-btn active" onclick="openTab(event, 'tab-home')">Início</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-stories')">Histórias</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-about')">Sobre</button>
+        </nav>
+    </header>
+
+    <div class="content-wrapper">
+        <section id="tab-home" class="page-tab active">
+            <h1>Eu amo te amar</h1>
+            <p style="letter-spacing: 4px; font-size: 0.7rem; opacity: 0.6; margin-top: 10px;">PARA SEMPRE, NÓS DOIS</p>
+        </section>
+
+        <section id="tab-stories" class="page-tab">
+            <div class="story-scroller">
+                <div class="story-card"><img src="https://i.postimg.cc/rsk9ypJX/19878def_7575_4b73_80a3_5fec71cda327.jpg"><div class="info"><h3>Nossa Essência</h3><p>Cada detalhe seu me faz te amar mais.</p></div></div>
+                <div class="story-card"><img src="https://i.postimg.cc/3NQHK2V7/e69edcdf_1dda_4d30_b884_482e0d6cb227.jpg"><div class="info"><h3>Amor Infinito</h3><p>Onde o tempo para quando estou com você.</p></div></div>
+                <div class="story-card"><img src="https://i.postimg.cc/fyQhwYpb/1b3cf514_bc3a_42a4_9a0e_dc92203e7ad0.jpg"><div class="info"><h3>Nosso Brilho</h3><p>Cada momento ao seu lado é um presente.</p></div></div>
+                <div class="story-card"><img src="https://i.postimg.cc/s22j89dc/69ec3a52-ebc1-4d09-93bc-f9e574dab56b.jpg"><div class="info"><h3>Meu Porto Seguro</h3><p>Onde eu encontro paz todos os dias.</p></div></div>
+                <div class="story-card"><img src="https://i.postimg.cc/Bb0CZvgs/b86242ac_b525_40f8_99c5_37fbcad28107.jpg"><div class="info"><h3>Nossa Felicidade</h3><p>O sorriso que ilumina os meus dias.</p></div></div>
+                <div class="story-card"><img src="https://i.postimg.cc/cLJXtVBN/a7422fe0_6e36_408c_abea_030dd3c852fe.jpg"><div class="info"><h3>O Início</h3><p>Onde o primeiro "oi" mudou tudo.</p></div></div>
+                <div class="story-card"><img src="https://i.postimg.cc/Wb1M50FX/5365073c_7ad4_4595_9c1a_09f42615aa42.jpg"><div class="info"><h3>Conexão</h3><p>Descobri em você o meu melhor amigo.</p></div></div>
+            </div>
+        </section>
+
+        <section id="tab-about" class="page-tab">
+            <div style="background: var(--glass); padding: 40px; border-radius: 30px; text-align: center; border: 1px solid var(--border); max-width: 400px;">
+                <h2 style="font-family: 'Dancing Script'; font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;">Sobre Nós</h2>
+                <p style="font-size: 0.9rem; line-height: 1.8; color: #ccc;">Você é o motivo dos meus sorrisos diários.</p>
+            </div>
+        </section>
+    </div>
+
+    <div class="player-container">
+        <button class="play-btn" id="playTrigger" onclick="togglePlay()">▶</button>
+        <div class="song-info">
+            <strong>Vem Cá</strong><br>
+            <span style="opacity: 0.6;">Tocando agora</span>
+        </div>
+    </div>
+
+    <div id="yt-api-player"></div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        let player;
+        let isPlaying = false;
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('yt-api-player', {
+                height: '0',
+                width: '0',
+                videoId: 'lV2plyhSRBU',
+                playerVars: { 
+                    'loop': 1, 
+                    'playlist': 'lV2plyhSRBU',
+                    'controls': 0
+                }
+            });
+        }
+
+        function togglePlay() {
+            const btn = document.getElementById('playTrigger');
+            if (!isPlaying) {
+                player.playVideo();
+                btn.innerHTML = "⏸";
+                isPlaying = true;
+            } else {
+                player.pauseVideo();
+                btn.innerHTML = "▶";
+                isPlaying = false;
+            }
+        }
+
+        function openTab(evt, tabName) {
+            document.querySelectorAll(".page-tab").forEach(t => t.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
